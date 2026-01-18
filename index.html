@@ -191,6 +191,7 @@
 <header id="inicio">
   <h1>Riverdale</h1>
   <p>Juego de Roleplay estilo Brookhaven con economía real, ciudades nuevas, PvP opcional y un mundo vivo en constante evolución.</p>
+  <div id="countdown" style="margin-top:20px;font-size:0.95rem;color:#ecfeff;opacity:0.9;"></div>
 </header>
 
 <nav>
@@ -328,8 +329,31 @@
 </section>
 
 <footer>
-  <p>© 2026 Riverdale RP · Lanzamiento previsto: 20 de agosto de 2026 · Inspirado en Brookhaven</p>
+  <p>© 2026–2027 Riverdale RP · Lanzamiento previsto: 20 de agosto de 2026 · Inspirado en Brookhaven</p>
 </footer>
 
+  <script>
+    const targetDate = new Date("2026-08-20T00:00:00").getTime();
+    const countdownEl = document.getElementById("countdown");
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+        countdownEl.textContent = "¡Riverdale ya está disponible!";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+      countdownEl.textContent = `Lanzamiento en ${days} días · ${hours}h ${minutes}m`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
+  </script>
 </body>
 </html>
