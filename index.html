@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Riverdale RP | Juego estilo Brookhaven</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Riverdale es un juego de roleplay estilo Brookhaven con economía avanzada, trabajos, PvP opcional, ciudades nuevas y actualizaciones planeadas para 2026 y 2027." />
+
+  <!-- ESTILOS GENERALES -->
+  <style>
+    :root {
+      --bg-main: #0b1220;
+      --bg-secondary: #111827;
+      --bg-card: #1f2937;
+      --primary: #22c55e;
+      --primary-dark: #16a34a;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --danger: #ef4444;
+      --warning: #facc15;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg-main), #020617);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    header {
+      background: radial-gradient(circle at top, #22c55e33, transparent 60%),
+                  linear-gradient(90deg, var(--primary-dark), var(--primary));
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      margin: 0;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      max-width: 800px;
+      margin: 20px auto 0;
+      font-size: 1.3rem;
+      color: #ecfeff;
+    }
+
+    nav {
+      background: rgba(2, 6, 23, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding: 10px 0;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    nav li a {
+      font-weight: 600;
+      color: var(--text-main);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    nav li a:hover {
+      background: #1f2937;
+      color: var(--primary);
+    }
+
+    section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 80px 20px;
+    }
+
+    h2 {
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+      color: var(--primary);
+    }
+
+    h3 {
+      margin-top: 0;
+      color: #86efac;
+    }
+
+    p {
+      color: var(--text-muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--bg-card), #020617);
+      padding: 25px;
+      border-radius: var(--radius);
+      border: 1px solid #1e293b;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .b-update1 { background: #22c55e33; color: #22c55e; }
+    .b-update2 { background: #38bdf833; color: #38bdf8; }
+    .b-update3 { background: #facc1533; color: #facc15; }
+
+    .list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .list li {
+      padding-left: 28px;
+      position: relative;
+      margin: 12px 0;
+      color: var(--text-main);
+    }
+
+    .list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .warning li::before { color: var(--warning); }
+    .danger li::before { color: var(--danger); }
+
+    footer {
+      background: #020617;
+      padding: 40px 20px;
+      text-align: center;
+      border-top: 1px solid #1e293b;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 2.6rem; }
+      header p { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header id="inicio">
+  <h1>Riverdale</h1>
+  <p>Juego de Roleplay estilo Brookhaven con economía real, ciudades nuevas, PvP opcional y un mundo vivo en constante evolución.</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#vision">Visión</a></li>
+    <li><a href="#update1">Actualización 1</a></li>
+    <li><a href="#update2">Actualización 2</a></li>
+    <li><a href="#update3">Actualización 3</a></li>
+    <li><a href="#moderacion">Moderación</a></li>
+  </ul>
+</nav>
+
+<section id="vision">
+  <h2>Visión del Juego</h2>
+  <p><strong>Riverdale</strong> nace como una alternativa más profunda y realista a Brookhaven. El objetivo es ofrecer un RP donde las decisiones importan, la economía tenga valor real y los jugadores creen historias únicas.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Roleplay Realista</h3>
+      <p>Interacciones más profundas, trabajos funcionales y consecuencias reales dentro del mundo.</p>
+    </div>
+    <div class="card">
+      <h3>Economía Viva</h3>
+      <p>Dinero útil, inflación controlada y múltiples formas de ganar y gastar.</p>
+    </div>
+    <div class="card">
+      <h3>Actualizaciones Constantes</h3>
+      <p>Contenido planeado desde 2026 hasta 2027 con grandes expansiones.</p>
+    </div>
+  </div>
+</section>
+
+<section id="update1">
+  <h2>Actualización 1 – Base del Juego</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="badge b-update1">CORE</span>
+      <h3>Economía y Pases</h3>
+      <ul class="list">
+        <li>Sistema de dinero totalmente funcional</li>
+        <li>Pases de juego (algunos pay to win)</li>
+        <li>Avatares mejorados y personalizables</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge b-update1">MAPA</span>
+      <h3>Mundo Inicial</h3>
+      <ul class="list">
+        <li>Mapa principal rediseñado</li>
+        <li>Casas modernas y editables</li>
+        <li>Función de prohibir acceso a casas</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge b-update1">ACCIÓN</span>
+      <h3>PvP y Eventos</h3>
+      <ul class="list warning">
+        <li>Disparos reales con PvP opcional</li>
+        <li>Eventos automáticos y manuales</li>
+        <li>Zonas seguras y zonas peligrosas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="update2">
+  <h2>Actualización 2 – Expansión</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="badge b-update2">CIUDADES</span>
+      <h3>Nuevas Zonas</h3>
+      <ul class="list">
+        <li>Ciudades adicionales al mapa principal</li>
+        <li>Viajes entre ciudades</li>
+        <li>Diferentes estilos y economías</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge b-update2">TRABAJO</span>
+      <h3>Empleos Reales</h3>
+      <ul class="list">
+        <li>Trabajos activos (policía, médico, mecánico, etc.)</li>
+        <li>Pagos según desempeño</li>
+        <li>Progresión y rangos</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="update3">
+  <h2>Actualización 3 – Conflictos y Vehículos</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="badge b-update3">GUERRAS</span>
+      <h3>Sistema de Conflictos</h3>
+      <ul class="list danger">
+        <li>Guerras entre grupos</li>
+        <li>Control de zonas</li>
+        <li>Recompensas y penalizaciones</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge b-update3">VEHÍCULOS</span>
+      <h3>Coches Mejorados</h3>
+      <ul class="list">
+        <li>Mejor conducción</li>
+        <li>Personalización avanzada</li>
+        <li>Daño y combustible</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="moderacion">
+  <h2>Moderación y Administración</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Moderación Activa</h3>
+      <ul class="list">
+        <li>Staff activo</li>
+        <li>Sistema de reportes</li>
+        <li>Baneos temporales y permanentes</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Comandos de Admin</h3>
+      <ul class="list">
+        <li>Comandos exclusivos</li>
+        <li>Logs y control total</li>
+        <li>Protección anti-abuso</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Riverdale RP · Lanzamiento previsto: 20 de agosto de 2026 · Inspirado en Brookhaven</p>
+</footer>
+
+</body>
+</html>
